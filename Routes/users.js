@@ -7,7 +7,7 @@ const userRouter = express.Router()
 
 userRouter.post("/register", registerLimiter, registerUser)
 userRouter.post("/login", authLimiter, loginUser)
-userRouter.patch("/:userId", updateUser)
+userRouter.patch("/", authMiddleware, updateUser)
 userRouter.get('/me', authMiddleware, isMe);
 
 module.exports = { userRouter }

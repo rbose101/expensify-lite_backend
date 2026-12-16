@@ -1,4 +1,5 @@
 const { Transactions } = require("../Models/transaction");
+const logger = require('../config/logger');
 
 async function HandleAddNewTransaction(req, res) {
     const body = req.body;

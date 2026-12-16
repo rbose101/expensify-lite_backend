@@ -5,7 +5,7 @@ const categoryRouter = express.Router()
 
 //Categories route
 
-categoryRouter.get("/:userId", HandleGetAllCategories)
+categoryRouter.get("/", HandleGetAllCategories)
 categoryRouter.post("/", HandleAddNewCategory)
 categoryRouter.patch("/:id", HandleUpdateCategory)
 categoryRouter.delete("/:id", HandleDeleteCategory)

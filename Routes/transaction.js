@@ -6,7 +6,7 @@ const transactionRouter = express.Router()
 
 //Transaction route
 
-transactionRouter.get("/:userId", HandleGetAllTransactions)
+transactionRouter.get("/", HandleGetAllTransactions)
 transactionRouter.post("/", HandleAddNewTransaction)
 transactionRouter.patch("/:id", HandleUpdateTransaction)
 transactionRouter.delete("/:id", HandleDeleteTransaction)

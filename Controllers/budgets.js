@@ -1,14 +1,21 @@
 const { Budgets } = require("../Models/budgets")
+const logger = require('../config/logger');
 
-async function HandleGetAllBudgets(req, res) {
+async function HandleGetBudgets(req, res) {
     try {
-        const userId = req.userId
-        const allBudgets = await Budgets.find({ userId: userId })
+        const filter = { userId: req.userId };
+        if (req.query.month) filter.month = Number(req.query.month);
+        if (req.query.year) filter.year = Number(req.query.year);
+
+        const allBudgets = await Budgets.find(filter);
         return res.json(allBudgets);
     } catch (error) {
-        if (error.name === "CastError")
+        logger.error({ err: error }, 'Failed to get budgets');
+
+        if (error.name === 'CastError') {
             return res.status(400).json({ error: 'Invalid query parameter format' });
-        return res.status(500).json({ error: "Internal Server Error" })
+        }
+        return res.status(500).json({ error: 'Something went wrong' });
     }
 }
 
@@ -97,4 +104,4 @@ async function HandleDeleteBudget(req, res) {
 
 }
 
-module.exports = { HandleGetAllBudgets, HandleAddNewBudget, HandleUpdateBudget, HandleDeleteBudget }
+module.exports = { HandleGetBudgets, HandleAddNewBudget, HandleUpdateBudget, HandleDeleteBudget }

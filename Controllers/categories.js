@@ -1,4 +1,5 @@
 const { Categories } = require("../Models/categories");
+const logger = require('../config/logger');
 
 async function HandleGetAllCategories(req, res) {
     try {

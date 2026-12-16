@@ -21,6 +21,10 @@ app.use(pinoHttp({ logger }));
 
 connectDB();
 
+app.get("/", (req, res) => {
+    res.send("Expensify Lite server is running");
+});
+
 app.use("/api/budgets", authMiddleware, budgetRouter)
 app.use("/api/transactions", authMiddleware, transactionRouter)
 app.use("/api/categories", authMiddleware, categoryRouter)

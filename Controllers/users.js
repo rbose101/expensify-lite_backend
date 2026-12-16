@@ -76,7 +76,7 @@ async function loginUser(req, res) {
 
 async function updateUser(req, res) {
     try {
-        const { userId } = req.params; // or req.body.userId depending on your route
+        const userId = req.userId; // or req.body.userId depending on your route
         const { name, email, currency, currentPassword, password } = req.body;
 
         const user = await User.findById(userId).select('+passwordHash');
